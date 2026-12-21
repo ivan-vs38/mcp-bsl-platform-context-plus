@@ -3,3 +3,7 @@ gradlew text eol=lf
 *.bat text eol=crlf
 *.jar binary
 licenses/bsl-help-toc-parser/LICENSE.txt -text
+licenses/third-party/** -text -whitespace
+*.md text eol=lf
+licenses/components.json text eol=lf
+licenses/gradle/** text eol=lf

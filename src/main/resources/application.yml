@@ -1,8 +1,6 @@
 spring:
   application:
     name: mcp-bsl-context
-  cache:
-    type: simple
   ai:
     mcp:
       server:
@@ -41,12 +39,3 @@ logging:
   # Все остальные настройки логгирования теперь берутся из logback-mcp.xml
   level:
     root: INFO
-
-# Настройки кэширования
-cache:
-  api-search:
-    expire-after-write: 1h
-  api-info:
-    expire-after-write: 1h
-  caffeine:
-    spec: maximumSize=1000,expireAfterWrite=5m

@@ -19,7 +19,7 @@
 ```powershell
 $bin = "C:/path/to/1cv8/VERSION/bin"
 .\gradlew.bat test "-PPLATFORM_PATH=$bin"
-python scripts/smoke.py build/libs/mcp-bsl-platform-context-plus-0.4.0-SNAPSHOT.jar "$bin"
+python scripts/smoke.py build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar "$bin"
 ```
 
 Скрипту нужен Python 3.9+ без внешних пакетов. Параметр `--java` позволяет выбрать исполняемый файл JVM. Скрипт запускает процесс stdio на срок до 180 секунд, проверяет регистрацию семи инструментов, SHA-256 справки, ненулевое число методов, поиск СтрРазделить и получение Массив.Добавить. После проверки завершает процесс.

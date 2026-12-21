@@ -1,0 +1,514 @@
+{
+  "libraries": {
+    "HdrHistogram-2.2.2.jar": {
+      "sha256": "22d1d4316c4ec13a68b559e98c8256d69071593731da96136640f864fa14fad8",
+      "license": "Public Domain, per Creative Commons CC0, BSD-2-Clause",
+      "pom": "https://repo.maven.apache.org/maven2/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.pom"
+    },
+    "LatencyUtils-2.0.3.jar": {
+      "sha256": "a32a9ffa06b2f4e01c5360f8f9df7bc5d9454a5d373cd8f361347fa5a57165ec",
+      "license": "Public Domain, per Creative Commons CC0",
+      "pom": "https://repo.maven.apache.org/maven2/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.pom"
+    },
+    "annotations-13.0.jar": {
+      "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.pom"
+    },
+    "classmate-1.7.0.jar": {
+      "sha256": "cb868f231c5cceb89d795ea00e6e1b7a93b8f4ac1ce1d8be76dde322dff4a046",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/classmate/1.7.0/classmate-1.7.0.pom"
+    },
+    "commons-codec-1.18.0.jar": {
+      "sha256": "ba005f304cef92a3dede24a38ad5ac9b8afccf0d8f75839d6c1338634cf7f6e4",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.18.0/commons-codec-1.18.0.pom"
+    },
+    "commons-compress-1.27.1.jar": {
+      "sha256": "293d80f54b536b74095dcd7ea3cf0a29bbfc3402519281332495f4420d370d16",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.27.1/commons-compress-1.27.1.pom"
+    },
+    "commons-io-2.16.1.jar": {
+      "sha256": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom"
+    },
+    "commons-lang3-3.17.0.jar": {
+      "sha256": "6ee731df5c8e5a2976a1ca023b6bb320ea8d3539fbe64c8a1d5cb765127c33b4",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.pom"
+    },
+    "context-propagation-1.1.3.jar": {
+      "sha256": "e80f86a1f2c2bf2bb25052a29319af1579e06caf7ec48ae713e16cb73ad286d7",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/micrometer/context-propagation/1.1.3/context-propagation-1.1.3.pom"
+    },
+    "jackson-annotations-2.19.1.jar": {
+      "sha256": "5a3cd7211ab26b36213f43a2a94bc052a3385af780c5c135329741b2d79a9730",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.19.1/jackson-annotations-2.19.1.pom"
+    },
+    "jackson-core-2.19.1.jar": {
+      "sha256": "c46369e1a21810100adbc92503b62f15a9ef1640427932f4fe1588ef7ce7e480",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-core/2.19.1/jackson-core-2.19.1.pom"
+    },
+    "jackson-databind-2.19.1.jar": {
+      "sha256": "0bc539401d52c6b14e668947c851dcc49f78a4ada3d1fc8e8f71440613fc26ce",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.19.1/jackson-databind-2.19.1.pom"
+    },
+    "jackson-datatype-jdk8-2.19.1.jar": {
+      "sha256": "5966c02022a0812b8761d999e5510c0a269d87178cb5ef67e138d54ead6966c6",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.19.1/jackson-datatype-jdk8-2.19.1.pom"
+    },
+    "jackson-datatype-jsr310-2.19.1.jar": {
+      "sha256": "366eb89065d568a7c0ede73c26a343f293f076d2f8efd0dc69cbe574ca01220e",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.19.1/jackson-datatype-jsr310-2.19.1.pom"
+    },
+    "jackson-module-jsonSchema-2.19.1.jar": {
+      "sha256": "46515dc197b4c2c4bfa1cc58954eb0dd6adb9cd6cf5222e589c291da66a6f22e",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/module/jackson-module-jsonSchema/2.19.1/jackson-module-jsonSchema-2.19.1.pom"
+    },
+    "jackson-module-kotlin-2.19.1.jar": {
+      "sha256": "8339c47ad7fa52bd194cf9e8ba9fd8faa50476cb87d72b1366bed87b2a9820ac",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/module/jackson-module-kotlin/2.19.1/jackson-module-kotlin-2.19.1.pom"
+    },
+    "jackson-module-parameter-names-2.19.1.jar": {
+      "sha256": "55eadd4a008add686e24c5963fac37a5b496eea320f74f092a059aeb6feecd6e",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/fasterxml/jackson/module/jackson-module-parameter-names/2.19.1/jackson-module-parameter-names-2.19.1.pom"
+    },
+    "jakarta.annotation-api-2.1.1.jar": {
+      "sha256": "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe",
+      "license": "EPL-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.pom"
+    },
+    "jsonschema-generator-4.37.0.jar": {
+      "sha256": "7206a85af9518ff66800ac733a6949d4916d984879dd38ae28c0ea1bd20af5c4",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/github/victools/jsonschema-generator/4.37.0/jsonschema-generator-4.37.0.pom"
+    },
+    "jsonschema-module-jackson-4.37.0.jar": {
+      "sha256": "ea7876985e545fa86bed48a82e93d0cde1d70e97e734228d02a3d95fb1bc1359",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/github/victools/jsonschema-module-jackson/4.37.0/jsonschema-module-jackson-4.37.0.pom"
+    },
+    "jsonschema-module-swagger-2-4.37.0.jar": {
+      "sha256": "eba7c0ae2b18773e95490db0ee4e1b57c6732010a16280cf3985d70ba803ee9a",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/github/victools/jsonschema-module-swagger-2/4.37.0/jsonschema-module-swagger-2-4.37.0.pom"
+    },
+    "jul-to-slf4j-2.0.17.jar": {
+      "sha256": "a7afcd23b9cfd1475e55c94f943b808c5922035e7e2c2a5c65a487a4106bc538",
+      "license": "MIT",
+      "pom": "https://repo.maven.apache.org/maven2/org/slf4j/jul-to-slf4j/2.0.17/jul-to-slf4j-2.0.17.pom"
+    },
+    "kotlin-logging-jvm-7.0.3.jar": {
+      "sha256": "241daa21665dd0ca55576a4bc4d8e9ace8891ae3c698cc77f13bb4bdac372e94",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/github/oshai/kotlin-logging-jvm/7.0.3/kotlin-logging-jvm-7.0.3.pom"
+    },
+    "kotlin-reflect-2.1.20.jar": {
+      "sha256": "419778f2b7a826bad6ee2ca1e4bdebe639ab306d2904fa3ef2a308ecfaab3811",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.1.20/kotlin-reflect-2.1.20.pom"
+    },
+    "kotlin-stdlib-2.1.20.jar": {
+      "sha256": "1bcc74e8ce84e2c25eaafde10f1248349cce3062b6e36978cbeec610db1e930a",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.1.20/kotlin-stdlib-2.1.20.pom"
+    },
+    "kotlin-stdlib-jdk7-2.1.20.jar": {
+      "sha256": "5343bf795783932e5fa538b0bca05af810bb07213edb9baa770c784068f57867",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.1.20/kotlin-stdlib-jdk7-2.1.20.pom"
+    },
+    "kotlin-stdlib-jdk8-2.1.20.jar": {
+      "sha256": "ed22217b5dc0940a068d8be9440bbe2f7f9f51c466cdd1185e2385cdec19f238",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/2.1.20/kotlin-stdlib-jdk8-2.1.20.pom"
+    },
+    "kotlinx-cli-jvm-0.3.6.jar": {
+      "sha256": "0e4da33d9fe183be034f447556d2d5880a18a34a13359de6791ebd0f2a487026",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-cli-jvm/0.3.6/kotlinx-cli-jvm-0.3.6.pom"
+    },
+    "ksoup-entities-jvm-0.6.0.jar": {
+      "sha256": "6c41eb42e4f7dd27b7a68f234b74ea802027e9ddb523db09376902ba23259185",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/mohamedrejeb/ksoup/ksoup-entities-jvm/0.6.0/ksoup-entities-jvm-0.6.0.pom"
+    },
+    "ksoup-html-jvm-0.6.0.jar": {
+      "sha256": "396d52c83d11708634f4a3cf848de194d7a0e2cab8e4106a59325af8514681b6",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/com/mohamedrejeb/ksoup/ksoup-html-jvm/0.6.0/ksoup-html-jvm-0.6.0.pom"
+    },
+    "log4j-api-2.24.3.jar": {
+      "sha256": "5b4a0a0cd0e751ded431c162442bdbdd53328d1f8bb2bae5fc1bbeee0f66d80f",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.pom"
+    },
+    "log4j-to-slf4j-2.24.3.jar": {
+      "sha256": "c7f2b0c612a4eb05b1587d1c880eb4cf5f4f53850676a8ede8da2b8fabb4f73f",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.pom"
+    },
+    "logback-classic-1.5.18.jar": {
+      "sha256": "3e1533d0321f8815eef46750aee0111b41554f9a4644c3c4d2d404744b09f60f",
+      "license": "EPL-1.0",
+      "pom": "https://repo.maven.apache.org/maven2/ch/qos/logback/logback-classic/1.5.18/logback-classic-1.5.18.pom"
+    },
+    "logback-core-1.5.18.jar": {
+      "sha256": "85139e7b57b464f8e5e36326dd81317648bed199ccc4f98cd42585f8d7571027",
+      "license": "EPL-1.0",
+      "pom": "https://repo.maven.apache.org/maven2/ch/qos/logback/logback-core/1.5.18/logback-core-1.5.18.pom"
+    },
+    "mcp-0.10.0.jar": {
+      "sha256": "ee5b24c04a9432ef9495342f80f6dcaceb6fc2a907f535677be0331ea896ca6b",
+      "license": "MIT License",
+      "pom": "https://repo.maven.apache.org/maven2/io/modelcontextprotocol/sdk/mcp/0.10.0/mcp-0.10.0.pom"
+    },
+    "mcp-spring-webflux-0.10.0.jar": {
+      "sha256": "8deae4667ff4c342e1afbd201492f0e280063f3d14e1d807e242122383a4fa9e",
+      "license": "MIT License",
+      "pom": "https://repo.maven.apache.org/maven2/io/modelcontextprotocol/sdk/mcp-spring-webflux/0.10.0/mcp-spring-webflux-0.10.0.pom"
+    },
+    "micrometer-commons-1.15.1.jar": {
+      "sha256": "6799381c0809a74b80fd4bfaa10b4278f6adb0331a641013ff89dff4cc1f3484",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-commons/1.15.1/micrometer-commons-1.15.1.pom"
+    },
+    "micrometer-core-1.15.1.jar": {
+      "sha256": "5d9fbc17664de839c062e2d3b909a9358a96bfc8ce46efd86113eae1d98a5483",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-core/1.15.1/micrometer-core-1.15.1.pom"
+    },
+    "micrometer-observation-1.15.1.jar": {
+      "sha256": "5008b13db990cdaa3fa1b6f518f6f9535a7ea84421424a2a25aa88870ffbb31d",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/micrometer/micrometer-observation/1.15.1/micrometer-observation-1.15.1.pom"
+    },
+    "netty-buffer-4.1.122.Final.jar": {
+      "sha256": "6f4ea81fa0ccb6af2433c915ac59ff5976ae487835cffc5c16af015a3a02b470",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-buffer/4.1.122.Final/netty-buffer-4.1.122.Final.pom"
+    },
+    "netty-codec-4.1.122.Final.jar": {
+      "sha256": "e842dbecbe7d2b4444bb837229c86d8466d07a77c4b064a8991054307fdd0f64",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-codec/4.1.122.Final/netty-codec-4.1.122.Final.pom"
+    },
+    "netty-codec-dns-4.1.122.Final.jar": {
+      "sha256": "527eb7fc8abe763d27f4fccc3338e67b20dec76b377a72fb68225ad280f4ddc7",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-dns/4.1.122.Final/netty-codec-dns-4.1.122.Final.pom"
+    },
+    "netty-codec-http-4.1.122.Final.jar": {
+      "sha256": "d0c6a9d73a6a968a5719e73c53a2464ff8b20362161b853fcee439eda2b8248b",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.1.122.Final/netty-codec-http-4.1.122.Final.pom"
+    },
+    "netty-codec-http2-4.1.122.Final.jar": {
+      "sha256": "4cae7b65fe7398006c1847f69c580356551b22c72f87b129dd0b35d3d30640b7",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.1.122.Final/netty-codec-http2-4.1.122.Final.pom"
+    },
+    "netty-codec-socks-4.1.122.Final.jar": {
+      "sha256": "53f285de5233883551adc22b9c5747b2df39ccf971123ddf784e423e3c404071",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.1.122.Final/netty-codec-socks-4.1.122.Final.pom"
+    },
+    "netty-common-4.1.122.Final.jar": {
+      "sha256": "87ec3ea7aca1414f2473006f0ab0efd7bafb7368c4974fcc7178d162e3d8b1a3",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-common/4.1.122.Final/netty-common-4.1.122.Final.pom"
+    },
+    "netty-handler-4.1.122.Final.jar": {
+      "sha256": "c6bd37ef208fbe12273a75d3f5d6eb85832991c9fa0c9e8bba9621e9bee02f98",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-handler/4.1.122.Final/netty-handler-4.1.122.Final.pom"
+    },
+    "netty-handler-proxy-4.1.122.Final.jar": {
+      "sha256": "3bced326b9af7bdab8ed991c0a1b054825abcd8591c96a16eb50fb8a1a2f98cf",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.1.122.Final/netty-handler-proxy-4.1.122.Final.pom"
+    },
+    "netty-resolver-4.1.122.Final.jar": {
+      "sha256": "b61fdaad24575329b4cc3097336089482f6db0d28491318a431d8b2852b703f6",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver/4.1.122.Final/netty-resolver-4.1.122.Final.pom"
+    },
+    "netty-resolver-dns-4.1.122.Final.jar": {
+      "sha256": "3f5d9a382bc286a602fb7abd349f04fd3b32cd6344c08a4a8cb6212d45032294",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns/4.1.122.Final/netty-resolver-dns-4.1.122.Final.pom"
+    },
+    "netty-resolver-dns-classes-macos-4.1.122.Final.jar": {
+      "sha256": "54a05b4e5620681a3bc6a7b350fe53cbcc0ad1f06fcaedfa4b7a072422129e9e",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-classes-macos/4.1.122.Final/netty-resolver-dns-classes-macos-4.1.122.Final.pom"
+    },
+    "netty-resolver-dns-native-macos-4.1.122.Final-osx-x86_64.jar": {
+      "sha256": "dca7f916343b3b2f5bf57581c4fea9db19cc6ae93936032facb39d534d6aa0a1",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns-native-macos/4.1.122.Final/netty-resolver-dns-native-macos-4.1.122.Final.pom"
+    },
+    "netty-transport-4.1.122.Final.jar": {
+      "sha256": "89a65e5f20f49fce4856ad4ac95024b5a67453c1d9aceef7a7650e4ebf979e37",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-transport/4.1.122.Final/netty-transport-4.1.122.Final.pom"
+    },
+    "netty-transport-classes-epoll-4.1.122.Final.jar": {
+      "sha256": "fc8f7e1935d5cb26ef1f5f183502e4a968c7c43cf5bfa4e7d196a459652efbdc",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-classes-epoll/4.1.122.Final/netty-transport-classes-epoll-4.1.122.Final.pom"
+    },
+    "netty-transport-native-epoll-4.1.122.Final-linux-x86_64.jar": {
+      "sha256": "215d8b7fee2869275541ec3781545bda5850824c54601579b52caad574d95ca1",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-epoll/4.1.122.Final/netty-transport-native-epoll-4.1.122.Final.pom"
+    },
+    "netty-transport-native-unix-common-4.1.122.Final.jar": {
+      "sha256": "3e340b145bd1303697f355f6517a4f26a3d6b61a674cad92105780b0cff79612",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-unix-common/4.1.122.Final/netty-transport-native-unix-common-4.1.122.Final.pom"
+    },
+    "reactive-streams-1.0.4.jar": {
+      "sha256": "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28",
+      "license": "MIT-0",
+      "pom": "https://repo.maven.apache.org/maven2/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.pom"
+    },
+    "reactor-core-3.7.7.jar": {
+      "sha256": "cb5eb2fa3c1e4d279ad4f9b9b8b1bebe0ca864e1947ea975b230074174e86d36",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/projectreactor/reactor-core/3.7.7/reactor-core-3.7.7.pom"
+    },
+    "reactor-netty-core-1.2.7.jar": {
+      "sha256": "09735d0a03d719b3a6e431ef414ef3c0dabe7b53ad597fae53e6e83667cb7bd5",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-core/1.2.7/reactor-netty-core-1.2.7.pom"
+    },
+    "reactor-netty-http-1.2.7.jar": {
+      "sha256": "3ba56a3a317781607d8ee61f4fde51929c97524da46ce46b111ba93d3b2976ba",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/projectreactor/netty/reactor-netty-http/1.2.7/reactor-netty-http-1.2.7.pom"
+    },
+    "slf4j-api-2.0.17.jar": {
+      "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+      "license": "MIT",
+      "pom": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.pom"
+    },
+    "snakeyaml-2.4.jar": {
+      "sha256": "ef779af5d29a9dde8cc70ce0341f5c6f7735e23edff9685ceaa9d35359b7bb7f",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/yaml/snakeyaml/2.4/snakeyaml-2.4.pom"
+    },
+    "spring-ai-autoconfigure-mcp-server-1.0.0.jar": {
+      "sha256": "a4af6552e9a00a18c2427c1dd98a6a1258429176bfc965a0ac078fe4642e852b",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-autoconfigure-mcp-server/1.0.0/spring-ai-autoconfigure-mcp-server-1.0.0.pom"
+    },
+    "spring-ai-commons-1.0.0.jar": {
+      "sha256": "4bf2903f4d904b274a61bb9187493db11faac849c54f7a1e972dbbb6988f17f0",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-commons/1.0.0/spring-ai-commons-1.0.0.pom"
+    },
+    "spring-ai-mcp-1.0.0.jar": {
+      "sha256": "b7eb5fdc2720f4bcdae94a9150522e2ce468bd3e55346c5650cef54625aba48e",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-mcp/1.0.0/spring-ai-mcp-1.0.0.pom"
+    },
+    "spring-ai-model-1.0.0.jar": {
+      "sha256": "61a4a62bc0360dfae29b8e06cd702ac65d36fd07175f4e6125ee4db4a5ac7398",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-model/1.0.0/spring-ai-model-1.0.0.pom"
+    },
+    "spring-ai-starter-mcp-server-1.0.0.jar": {
+      "sha256": "ef195695480796cd228fb6550fc72f8c7564fa7c50f8bc9deb26ac4a368dfc4e",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-starter-mcp-server/1.0.0/spring-ai-starter-mcp-server-1.0.0.pom"
+    },
+    "spring-ai-starter-mcp-server-webflux-1.0.0.jar": {
+      "sha256": "e44c3be20c9f591828404d0d1492d71212cdd1bb57c524b32fc6e4770af541c7",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/ai/spring-ai-starter-mcp-server-webflux/1.0.0/spring-ai-starter-mcp-server-webflux-1.0.0.pom"
+    },
+    "spring-aop-6.2.8.jar": {
+      "sha256": "e74bfc1e95b60c73785258559020929885424ede9667a5163a9651d51b894e38",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-aop/6.2.8/spring-aop-6.2.8.pom"
+    },
+    "spring-beans-6.2.8.jar": {
+      "sha256": "a6ae270c6eb06e9502aa7e47ee3fc66deb1853285b4a4e020f3d22767f2fabd3",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-beans/6.2.8/spring-beans-6.2.8.pom"
+    },
+    "spring-boot-3.5.3.jar": {
+      "sha256": "246c008f5a131bd12194883031d8039e1f98016400d94f80382828e1360f8965",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot/3.5.3/spring-boot-3.5.3.pom"
+    },
+    "spring-boot-autoconfigure-3.5.3.jar": {
+      "sha256": "bcbc5b37d915304134af4d65603c92bb0cd1df522edbd2d7abeecb95f2c57531",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-autoconfigure/3.5.3/spring-boot-autoconfigure-3.5.3.pom"
+    },
+    "spring-boot-jarmode-tools-3.5.3.jar": {
+      "sha256": "357aa2d14066b7b7a7585681840a8598ce1de50e31a3758247e76bd06bb52046",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-jarmode-tools/3.5.3/spring-boot-jarmode-tools-3.5.3.pom"
+    },
+    "spring-context-6.2.8.jar": {
+      "sha256": "1cf85780301b86f8d876a2dfbfbdd9ee187179cdb361337a2ba4ee56025f6432",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-context/6.2.8/spring-context-6.2.8.pom"
+    },
+    "spring-core-6.2.8.jar": {
+      "sha256": "27f640340164d74a0e90ee176b75d5a18a93f82fa96f444a757acf0bf3ae7257",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-core/6.2.8/spring-core-6.2.8.pom"
+    },
+    "spring-expression-6.2.8.jar": {
+      "sha256": "d46b922eb2200710ec5100f00d35fd8786d5e7bc459d09c8bbda32432726a5ba",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-expression/6.2.8/spring-expression-6.2.8.pom"
+    },
+    "spring-jcl-6.2.8.jar": {
+      "sha256": "bd8b6add12db54602bc5926b8449a48fd922a36778323218aea88cfaea591e72",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-jcl/6.2.8/spring-jcl-6.2.8.pom"
+    },
+    "spring-messaging-6.2.8.jar": {
+      "sha256": "c202b58b3913a5135709f769c33af4e16349a6713893fea9db99f7c44e16567b",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-messaging/6.2.8/spring-messaging-6.2.8.pom"
+    },
+    "spring-web-6.2.8.jar": {
+      "sha256": "152405afabc056dc8007dca8ef105503c7cbbb132f7d1ab75fef3e27eaabd461",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-web/6.2.8/spring-web-6.2.8.pom"
+    },
+    "spring-webflux-6.2.8.jar": {
+      "sha256": "cc1a5081a04d75b3945382ae507b9229ea0c59e15c7562e682a2e1d165b57482",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/org/springframework/spring-webflux/6.2.8/spring-webflux-6.2.8.pom"
+    },
+    "swagger-annotations-2.2.25.jar": {
+      "sha256": "602e84c35cbf0af44ad42d71a323dd57f632179fb212b7e90ca2ac8ce472dcbc",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/io/swagger/core/v3/swagger-annotations/2.2.25/swagger-annotations-2.2.25.pom"
+    },
+    "validation-api-1.1.0.Final.jar": {
+      "sha256": "f39d7ba7253e35f5ac48081ec1bc28c5df9b32ac4b7db20853e5a8e76bf7b0ed",
+      "license": "Apache-2.0",
+      "pom": "https://repo.maven.apache.org/maven2/javax/validation/validation-api/1.1.0.Final/validation-api-1.1.0.Final.pom"
+    }
+  },
+  "loaderClasses": {
+    "org/springframework/boot/loader/jar/JarEntriesStream$InputStreamSupplier.class": "5a1ba86e7ff23cebd1a0720caec116968939c190ae522b5aae48a7200f49728f",
+    "org/springframework/boot/loader/jar/JarEntriesStream.class": "16a008942783511c9e07efb04f6c4b7b9632ca2f677d188facebc9af3c96acda",
+    "org/springframework/boot/loader/jar/ManifestInfo.class": "1e5161776e357048702faff5e9fd9563a198426cbf536e40d86bdff0a78e917f",
+    "org/springframework/boot/loader/jar/MetaInfVersionsInfo.class": "7a7b7cc7e07457f86912d072c3ddd7adcc0535ac31b1df623ddf7cdd0a7debad",
+    "org/springframework/boot/loader/jar/NestedJarFile$JarEntriesEnumeration.class": "12014f5e1166fcc5e6eacb58eac8b49aa001ab562c5819801138baf8719f1f4c",
+    "org/springframework/boot/loader/jar/NestedJarFile$JarEntryInflaterInputStream.class": "034c230e279794ae18d7d1a7d3d1169838be1735c8683dd3c8592adf78e3bef9",
+    "org/springframework/boot/loader/jar/NestedJarFile$JarEntryInputStream.class": "2bbffeef9ad6c9fb228646bb59a40d8aa8e829c6e90e12ccda6927f11a0a497e",
+    "org/springframework/boot/loader/jar/NestedJarFile$NestedJarEntry.class": "2d2f00254019ca28763aeff1ea7de382fea572bc39ccdd1fe02c6a2ee5a24e83",
+    "org/springframework/boot/loader/jar/NestedJarFile$RawZipDataInputStream.class": "d1bf1ae4208076916e524ac1fa1aec9011bff6848ccf042d0a9fdfaa28ccfa96",
+    "org/springframework/boot/loader/jar/NestedJarFile$ZipContentEntriesSpliterator.class": "41db9a8c525266cee79e6830320a91d4da2dd88566795b39649e1688562b1540",
+    "org/springframework/boot/loader/jar/NestedJarFile.class": "2e694262740e241d994bfff6aebee653a2d19be145c1702741f10d8c9378b63e",
+    "org/springframework/boot/loader/jar/NestedJarFileResources.class": "3de0cd9f9d0462beb7a0aba3a84b5ad153ec27cebade860c1baec4fbd92e3874",
+    "org/springframework/boot/loader/jar/SecurityInfo.class": "bd40fc32876f2cff9dce01982e7724617a21d2207a508d68cfec7dabdd6adacb",
+    "org/springframework/boot/loader/jar/ZipInflaterInputStream.class": "0b4b0e1238c2841f5695ebbc3cf64b156867722bcd2169fa700c9ef6afcd1872",
+    "org/springframework/boot/loader/jarmode/JarMode.class": "e5868f37e4aa644919a0db41b432617010a6758fdd9bb14e933ad90e2dab7017",
+    "org/springframework/boot/loader/jarmode/JarModeErrorException.class": "0ed8c1588dd79c37df1c4b3544b7096630aa52956a414b1287d76b018bddb7ad",
+    "org/springframework/boot/loader/launch/Archive$Entry.class": "68232ceede5e91150c06a4e4fd92ab1e0fc8f065ee174cdaa8597c784fe7d67f",
+    "org/springframework/boot/loader/launch/Archive.class": "b4ca67857df72ccfec895bf8a0b635b2ed9fbc2b461d478562d9b27076ca9bb2",
+    "org/springframework/boot/loader/launch/ClassPathIndexFile.class": "6edbd67af2d0d5b4ecccf71046008c777f3cd06383ce52f4052411e2b3da977f",
+    "org/springframework/boot/loader/launch/ExecutableArchiveLauncher.class": "f8184758a0340f90776009dade5471ca5959335960a4e54629326f7292644fd7",
+    "org/springframework/boot/loader/launch/ExplodedArchive$FileArchiveEntry.class": "795c8b1f400eccce449184c2e4c3f615e474139c4bddce431b4fb8df10cf5d2b",
+    "org/springframework/boot/loader/launch/ExplodedArchive.class": "2ad19b70668872197c88449df10bc34e11d7e5a7479c1c2bb654d8da4fe3a5ef",
+    "org/springframework/boot/loader/launch/JarFileArchive$JarArchiveEntry.class": "a652e922aacc2600393579cfb14ba9a247f14c73bc2d243bdfd6fb3e462a3e6f",
+    "org/springframework/boot/loader/launch/JarFileArchive.class": "0991209fca6d3e3b0b2c1edc13baab6fbf3c2528dafe4eb79f073674ef924f16",
+    "org/springframework/boot/loader/launch/JarLauncher.class": "ff4a2d924dca730c7e77c9847e6834918a4f1d76c6332033b317b228adf04ca4",
+    "org/springframework/boot/loader/launch/JarModeRunner.class": "83e827f8430da67c8dfea5569f4e4e57c840a1f935a3d960935410e72450daca",
+    "org/springframework/boot/loader/launch/LaunchedClassLoader$DefinePackageCallType.class": "78d70d46336d52a2ce0fcc62a6d173aaa524803fc49a219a1b2ac0b5462d1779",
+    "org/springframework/boot/loader/launch/LaunchedClassLoader.class": "2c7a44a301dd7dfbe2d5d9884fcca29d835af3b848cd63b48dd55fee73322ea1",
+    "org/springframework/boot/loader/launch/Launcher.class": "0719a4ddadbe4acd0c226094ca93e987774907c0eff7167c98999d6495210f54",
+    "org/springframework/boot/loader/launch/PropertiesLauncher$Instantiator$Using.class": "25c83218ac6f6b18909e3beb54d218d1dc6c3655b110804066dda321722c6540",
+    "org/springframework/boot/loader/launch/PropertiesLauncher$Instantiator.class": "6414c17419cfaed1e053e1c6433645272b9acf5ebda2efcb517ab8aa3ba1d00a",
+    "org/springframework/boot/loader/launch/PropertiesLauncher.class": "f1b3c33b509e9810438ad4cbcaab054391cb8ab113ebe6a4a352e9867719e495",
+    "org/springframework/boot/loader/launch/SystemPropertyUtils.class": "dde5cab99e8925e6f20d334bbbaa288dc88e9236a5d5cb1393e89ed7a7c9b18f",
+    "org/springframework/boot/loader/launch/WarLauncher.class": "7ab68163385ba5858a6b0d53a197d1b2187ba9edfac4698b123a6b45cf960251",
+    "org/springframework/boot/loader/log/DebugLogger$DisabledDebugLogger.class": "f150cfd314eeb3733319dbb635e8d2145750d122fac72067d5afce296e316164",
+    "org/springframework/boot/loader/log/DebugLogger$SystemErrDebugLogger.class": "d2cc22446880c03a1bf9d416eb87a387f886cc255de2441660a1ba7a900d81df",
+    "org/springframework/boot/loader/log/DebugLogger.class": "0232840e9588cdb714ff9aea1d2839819f30b01771f1b47c2cb5b812f66ba4ee",
+    "org/springframework/boot/loader/net/protocol/Handlers.class": "21279e6d3ebd1d2a54d4f2e8588f1ac4ca0fb6393f725ce654a6e8e0ecd6990b",
+    "org/springframework/boot/loader/net/protocol/jar/Canonicalizer.class": "62255e957e8048b3fd63d7d5c62788a94dcdea39d6952006b07471bbe6411ce5",
+    "org/springframework/boot/loader/net/protocol/jar/Handler.class": "023d4a148ea82de228c7da64d83000b38e501d9dc6f239552af08a819dcd5cd6",
+    "org/springframework/boot/loader/net/protocol/jar/JarFileUrlKey.class": "40598b4797e5555e1557d83f5dffcf65e14dccdcf399380608552b4b7568d9bb",
+    "org/springframework/boot/loader/net/protocol/jar/JarUrl.class": "3214eb47cae592febd7b96d4d6a5701a4caf27b0ec2b364091f18c8a96b37717",
+    "org/springframework/boot/loader/net/protocol/jar/JarUrlClassLoader$OptimizedEnumeration.class": "b8ba0bfcef29d473261b3c61b9aaab5ed9c33ed76d1bf09ec06e1a8ca2599908",
+    "org/springframework/boot/loader/net/protocol/jar/JarUrlClassLoader.class": "e0747d2ebd18ad3aa17c9341e1c2b0dac4122b99f38bd576d4df815c5b6d1559",
+    "org/springframework/boot/loader/net/protocol/jar/JarUrlConnection$ConnectionInputStream.class": "7a6521308103b0e754b1531a95000649314384a3a459bd233eaa7ed90c522976",
+    "org/springframework/boot/loader/net/protocol/jar/JarUrlConnection$EmptyUrlStreamHandler.class": "94890d8d678329bbf127da9f58ce4ba0f438fc7913ace0fea1f239d00ee775e3",
+    "org/springframework/boot/loader/net/protocol/jar/JarUrlConnection.class": "9d36130367a9a1abd60d14a026bb595e266e82be1f3f8f651724899b49cf11ff",
+    "org/springframework/boot/loader/net/protocol/jar/LazyDelegatingInputStream.class": "667ed33fc84506e64ebe4eb310ffbe603e5f75a8ae3507bc670bff695b4958e5",
+    "org/springframework/boot/loader/net/protocol/jar/Optimizations.class": "7c2f0909e881edd2dd59ac352f92280ec5a50f5af30177eeba6e685f61553a1e",
+    "org/springframework/boot/loader/net/protocol/jar/UrlJarEntry.class": "30aadb093537e2751de4a41aaae6cd6c2be73161182e41cce3116c3b7e2e406e",
+    "org/springframework/boot/loader/net/protocol/jar/UrlJarFile.class": "34ad914d46d844a99fd89375d3fb34f3e210b8cd559c6a00a5b9c2b2d09c2685",
+    "org/springframework/boot/loader/net/protocol/jar/UrlJarFileFactory.class": "3713e7c5a6c0ca94a05ee2ad9ca837c0aeb5e0ea7bc0b955a1a5c43341a11e7a",
+    "org/springframework/boot/loader/net/protocol/jar/UrlJarFiles$Cache.class": "6c20dd242ac1078cb784de27c30e5dfdfb0b21848d1dc5853323fc5f19a46728",
+    "org/springframework/boot/loader/net/protocol/jar/UrlJarFiles.class": "1e246db2b815e918333a56a97bf291a06a92519466dcdbedb9069b7287f6611b",
+    "org/springframework/boot/loader/net/protocol/jar/UrlJarManifest$ManifestSupplier.class": "4407d5779bc4fdd6584408a41ce4448fe0d6a5ac48c4bcd589376d2bc1c6a926",
+    "org/springframework/boot/loader/net/protocol/jar/UrlJarManifest.class": "3f02006c6d2eb4e147156caadabdc2ee96524d15a0f1cdb9080afbf8e9d551c9",
+    "org/springframework/boot/loader/net/protocol/jar/UrlNestedJarFile.class": "7d59fdea3f28e3fc2f647b7033303d57b0e6273bd63925c095c00cf569bdc5d5",
+    "org/springframework/boot/loader/net/protocol/nested/Handler.class": "07b6c5118ae4f63c1e226b91a23090c00fa4f0193b45ea73c85673da84f768f8",
+    "org/springframework/boot/loader/net/protocol/nested/NestedLocation.class": "27a273716ffcde18b2e608db0e4b34c96e40fbb7230cad637872c2c1f31181f3",
+    "org/springframework/boot/loader/net/protocol/nested/NestedUrlConnection$ConnectionInputStream.class": "fc5875d6235290e60077a8644dc69694b5ed54ada629618486dc4d3df1905dd9",
+    "org/springframework/boot/loader/net/protocol/nested/NestedUrlConnection.class": "8e99b10edb0daf289d3c3aa28c95c91e07843359d83b7c25cc967e44b17d3d0b",
+    "org/springframework/boot/loader/net/protocol/nested/NestedUrlConnectionResources.class": "df9ef909f6170cf05524f390120cb64552b74403fddeaf7c77021350184c6055",
+    "org/springframework/boot/loader/net/util/UrlDecoder.class": "63af9e5c7bd38c76c6e6718157e714a3c86f407f0481e2ea77f00aade37e5f79",
+    "org/springframework/boot/loader/nio/file/NestedByteChannel$Resources.class": "f60512c73e77473126bf500a659b69a53a8210130065989e64ccd733c306207b",
+    "org/springframework/boot/loader/nio/file/NestedByteChannel.class": "c82828cae6e37990c46e17dfcd98c9ec5f78925a473c60ad4f16558b2ed32a3e",
+    "org/springframework/boot/loader/nio/file/NestedFileStore.class": "2f02163e900228613f0dbe9806656d897f50aa76320893ce786fca8baa3dbdc2",
+    "org/springframework/boot/loader/nio/file/NestedFileSystem.class": "c868e32316570198d93eeb8c34f6def13044aa0a254483937809e3eb97d12e08",
+    "org/springframework/boot/loader/nio/file/NestedFileSystemProvider.class": "3a5ca96d3f30dab55c6ac1bf245cccb7e260364b813d0b1a5fd8c8ed27e3c518",
+    "org/springframework/boot/loader/nio/file/NestedPath.class": "399238ba9f3532363ab0319ecdbacf6526a8c6f69c8376ff817d2434c310bd08",
+    "org/springframework/boot/loader/nio/file/UriPathEncoder.class": "39975f790de1c0570b4d9270232bc5b59300f280d1e29496e24af4263e2fd86b",
+    "org/springframework/boot/loader/ref/Cleaner.class": "35f038ba9b8f4aca04da2e29fc76fe7ccb031d7b8882c8a26d01dd82eefdf53b",
+    "org/springframework/boot/loader/ref/DefaultCleaner.class": "477814b10ed77da6c6912afc349a84bafb0d6fc1b2bb7db56b1512e8fa725486",
+    "org/springframework/boot/loader/zip/ByteArrayDataBlock.class": "ade5c153f5ef6ac1f559df09d3b26bdb075e3152951cf66bd1168f7be7dfbb03",
+    "org/springframework/boot/loader/zip/CloseableDataBlock.class": "5892c653af80fe2834adee1908955ec3705db2925780e0af23a6363cc5627871",
+    "org/springframework/boot/loader/zip/DataBlock.class": "488e3f7890477452aa8c62f45498f8ece9578a7a9ce5e3ffae81973501536d66",
+    "org/springframework/boot/loader/zip/DataBlockInputStream.class": "cd2dd8444e85df7c62db531e94189ba1c03e7c41a32f915ca455e0ba6d70839b",
+    "org/springframework/boot/loader/zip/FileDataBlock$FileAccess.class": "d95fd9343c7448b0dbd2dc74041587bc1d8e1b857f18bcfb5c5cc87edd797e13",
+    "org/springframework/boot/loader/zip/FileDataBlock$Tracker$1.class": "f6da08b84a636a3b83d0b63233909bdc57d85baed2c00d488284da1c788475f9",
+    "org/springframework/boot/loader/zip/FileDataBlock$Tracker.class": "a6d3bb7f1b7f019f8f800066e1ce54e9ba001ec29a2fff006da896f18b95c4d9",
+    "org/springframework/boot/loader/zip/FileDataBlock.class": "f12c813721ed2df68bceaf684a6d72fb9c93c420ee5eac23f29bf44469231fcc",
+    "org/springframework/boot/loader/zip/NameOffsetLookups.class": "aeb1149fa0f3d0d34ac7bd921b9848a55139f52ebfc4f445a3e3f59c029758ce",
+    "org/springframework/boot/loader/zip/VirtualDataBlock.class": "fd0c0966687c4ded110ed2966696522a5bb29b8a69552258efae09e372724c04",
+    "org/springframework/boot/loader/zip/VirtualZipDataBlock$DataPart.class": "519d1f23993acb2575a93b948c945f5bdf2431997813ac881a33fd39e017593b",
+    "org/springframework/boot/loader/zip/VirtualZipDataBlock.class": "51d41bb22fecb35f284ed0aebd0ead21801cf881e630bf1230d7f4a1810362d2",
+    "org/springframework/boot/loader/zip/Zip64EndOfCentralDirectoryLocator.class": "67ff3d83a6a69c5e3e61fc633d3cf490cc42423c1758d6f80da22ed2d0a7fff2",
+    "org/springframework/boot/loader/zip/Zip64EndOfCentralDirectoryRecord.class": "88e3b6fcd4dbe32f742ce24076c5e931b21ccab94a4bf8b810ea906db5c1abfe",
+    "org/springframework/boot/loader/zip/ZipCentralDirectoryFileHeaderRecord.class": "ac2a3f4b421add81f7b2f957685cbffea4edc84c5bfd17758040b73dd08fb23e",
+    "org/springframework/boot/loader/zip/ZipContent$Entry.class": "64ceacfc3a4793cd502d6307063febad3f10baa9cf971da82acf1a5f4fa4a7df",
+    "org/springframework/boot/loader/zip/ZipContent$Kind.class": "fee3ffa71d2a13dc4f1a88a18a4e9da66c22484737469a188484dfd3a23005f5",
+    "org/springframework/boot/loader/zip/ZipContent$Loader.class": "9e5501e11e122a0ad8dfb9552c8a238a79413c05c3e1c913d279894ae467c448",
+    "org/springframework/boot/loader/zip/ZipContent$Source.class": "deded0d72ad0d5137415471ca8ee9f89bf6402b79efefb9414727fdddaa513b9",
+    "org/springframework/boot/loader/zip/ZipContent.class": "5443f063b4215143037ab55776384cddb6d042cd22f348e1fd0c9c948a21bdfa",
+    "org/springframework/boot/loader/zip/ZipDataDescriptorRecord.class": "e9897f537d20547f69323785e221b1f9f8447a212abf900e0408792962d47574",
+    "org/springframework/boot/loader/zip/ZipEndOfCentralDirectoryRecord$Located.class": "0955a67729dd1886dacb6ff6337ff0d94d2c2ceea485a3d5d88499143f5b8977",
+    "org/springframework/boot/loader/zip/ZipEndOfCentralDirectoryRecord.class": "b99c5b902d71f003cbdbede6c62ceb1d4a1bbab7dd769391899abeb7ab394db2",
+    "org/springframework/boot/loader/zip/ZipLocalFileHeaderRecord.class": "3907438c2352cc82c27b1cd198464f126a403ddb674da17bab62ef59ecba9096",
+    "org/springframework/boot/loader/zip/ZipString$CompareType.class": "1ed325114171808b191352d30855a8285299c4a7fcf1a830764331b6c0cd31b4",
+    "org/springframework/boot/loader/zip/ZipString.class": "34ff17433bfff28f257ce6e51f5c1cad90e4a2fa4717c9970c644b3d68590354"
+  }
+}

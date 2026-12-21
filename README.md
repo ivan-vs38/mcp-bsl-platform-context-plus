@@ -10,12 +10,12 @@
 
 ```powershell
 .\gradlew.bat clean build
-java "-Dfile.encoding=UTF-8" -jar build/libs/mcp-bsl-platform-context-plus-0.4.0-SNAPSHOT.jar --mode stdio --platform-path "C:/path/to/1cv8/VERSION/bin"
+java "-Dfile.encoding=UTF-8" -jar build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar --mode stdio --platform-path "C:/path/to/1cv8/VERSION/bin"
 ```
 
 ```sh
 ./gradlew clean build
-java -Dfile.encoding=UTF-8 -jar build/libs/mcp-bsl-platform-context-plus-0.4.0-SNAPSHOT.jar --mode stdio --platform-path "/path/to/1cv8/VERSION"
+java -Dfile.encoding=UTF-8 -jar build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar --mode stdio --platform-path "/path/to/1cv8/VERSION"
 ```
 
 Замените примеры путей реальными абсолютными путями. В режиме stdio процесс ожидает JSON-RPC в стандартном вводе. Для ручной проверки используйте [скрипт smoke.py](scripts/smoke.py). По умолчанию журнал пишется в `mcp-server.log` в рабочем каталоге. Укажите доступный для записи файл через `LOG_FILE`.
@@ -59,3 +59,7 @@ tool_timeout_sec = 120
 Проверяйте спорные случаи на целевой платформе. Часть страниц HBK содержит навигацию, шаблоны, параметры форм и язык запросов. Число HTML-страниц и число элементов API измеряют разные вещи. Отсутствие результата поиска само по себе не доказывает отсутствие API.
 
 Используйте доверенные локальные файлы. Клиент может передавать ответы модели. Учитывайте это при выборе клиента и публикации журналов. Для локальной работы рекомендуется stdio. Не открывайте сетевой режим SSE в недоверенной сети.
+
+## Standard 0.4.0-beta.1
+
+Сборка поддерживает stdio и SSE. Из поставки исключены неиспользуемые компоненты XML, кэширования, компиляции выражений, шаблонов и подсчёта токенов. [Лицензии библиотек](THIRD-PARTY-NOTICES.md) · [Исходники](SOURCES.md). После сборки выполните `python scripts/check_licenses.py build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar`.

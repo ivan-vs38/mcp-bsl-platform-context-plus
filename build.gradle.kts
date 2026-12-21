@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.spring.dependency.management)
 }
 
-version = "0.4.0-SNAPSHOT"
+version = "0.4.0-beta.1"
 kotlin {
     compilerOptions {
         freeCompilerArgs.addAll("-Xjsr305=strict", "-java-parameters", "-Xemit-jvm-type-annotations")
@@ -23,6 +23,13 @@ repositories {
 
 }
 
+// Standard keeps the MCP tool APIs and both transports. No model prompts or token counting.
+configurations.named("implementation") {
+    exclude(group = "com.knuddels", module = "jtokkit")
+    exclude(group = "org.springframework.ai", module = "spring-ai-template-st")
+    exclude(group = "org.antlr", module = "antlr4-runtime")
+}
+
 dependencies {
     // Kotlin Standard Library
     implementation(libs.bundles.kotlin)
@@ -32,14 +39,12 @@ dependencies {
     // Spring Boot
     implementation(libs.bundles.spring.boot)
 
-    // JSON/XML with Kotlin support
+    // JSON with Kotlin support
     implementation(libs.bundles.jackson)
 
     // Logging
     implementation(libs.bundles.logging)
 
-    // Reactor Core для Spring AI MCP
-    implementation(libs.reactor.core)
 
     // Tests
     testImplementation(libs.spring.boot.starter.test)
@@ -72,8 +77,10 @@ tasks.test {
 tasks.jar { enabled = false }
 tasks.bootJar {
     mainClass.set("ru.alkoleft.context.McpServerApplicationKt")
-    from(listOf("LICENSE", "NOTICE.md")) { into("META-INF") }
-    from("licenses/bsl-help-toc-parser") { into("META-INF/licenses/bsl-help-toc-parser") }
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+    from(listOf("LICENSE", "NOTICE.md", "SOURCES.md", "THIRD-PARTY-NOTICES.md", "DEPENDENCIES.md")) { into("META-INF") }
+    from("licenses") { into("META-INF/licenses") }
 }
 tasks.processResources {
     inputs.property("serverVersion", project.version)

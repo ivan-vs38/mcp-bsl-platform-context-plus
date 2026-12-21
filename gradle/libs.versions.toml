@@ -4,7 +4,6 @@ kotlin-logging = "7.0.3"
 springBoot = "3.5.3"
 springDependencyManagement = "1.1.7"
 logback = "1.5.18"
-janino = "3.1.12"
 junit-bom = "5.11.4"
 kotlinx-cli = "0.3.6"
 
@@ -19,25 +18,19 @@ kotlin-logging-jvm = { group = "io.github.oshai", name = "kotlin-logging-jvm", v
 
 # Spring Boot
 spring-boot-starter = { group = "org.springframework.boot", name = "spring-boot-starter" }
-spring-boot-starter-cache = { group = "org.springframework.boot", name = "spring-boot-starter-cache" }
 spring-ai-starter-mcp-server = { group = "org.springframework.ai", name = "spring-ai-starter-mcp-server" }
 
 spring-ai-starter-mcp-server-webflux = { group = "org.springframework.ai", name = "spring-ai-starter-mcp-server-webflux" }
-spring-webflux= { group = "org.springframework", name = "spring-webflux" }
 
 # Jackson
 jackson-core = { group = "com.fasterxml.jackson.core", name = "jackson-core" }
 jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind" }
 jackson-annotations = { group = "com.fasterxml.jackson.core", name = "jackson-annotations" }
-jackson-dataformat-xml = { group = "com.fasterxml.jackson.dataformat", name = "jackson-dataformat-xml" }
 jackson-module-kotlin = { group = "com.fasterxml.jackson.module", name = "jackson-module-kotlin" }
 
 # Logging
 logback-classic = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
-janino = { group = "org.codehaus.janino", name = "janino", version.ref = "janino" }
 
-# Reactor
-reactor-core = { group = "io.projectreactor", name = "reactor-core" }
 
 # Kotlinx CLI
 kotlinx-cli = { group = "org.jetbrains.kotlinx", name = "kotlinx-cli", version.ref = "kotlinx-cli" }
@@ -63,23 +56,19 @@ jackson = [
     "jackson-core",
     "jackson-databind",
     "jackson-annotations",
-    "jackson-dataformat-xml",
     "jackson-module-kotlin"
 ]
 
 # Spring Boot bundle
 spring-boot = [
     "spring-boot-starter",
-    "spring-boot-starter-cache",
     "spring-ai-starter-mcp-server",
     "spring-ai-starter-mcp-server-webflux",
-    "spring-webflux"
 ]
 
 # Logging bundle
 logging = [
     "logback-classic",
-    "janino"
 ]
 
 # JUnit bundle
