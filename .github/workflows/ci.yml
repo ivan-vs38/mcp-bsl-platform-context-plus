@@ -1,0 +1,52 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check source history and wrapper
+        run: python3 scripts/check_sources.py
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Build Standard and run standalone tests
+        run: ./gradlew --no-daemon --console=plain clean build
+      - name: Summarize JUnit results
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          suites = [ET.parse(p).getroot() for p in Path("build/test-results/test").glob("TEST-*.xml")]
+          totals = {k: sum(int(s.get(k, 0)) for s in suites) for k in ("tests", "failures", "errors", "skipped")}
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("### Standalone tests", file=out)
+              for k, v in totals.items():
+                  print(f"- {k}: {v}", file=out)
+          if totals["tests"] <= totals["skipped"]:
+              raise SystemExit("No tests executed")
+          PY
+      - name: Verify packaged libraries and notices
+        run: python3 scripts/check_licenses.py build/libs/*.jar
