@@ -1,0 +1,5 @@
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+licenses/bsl-help-toc-parser/LICENSE.txt -text

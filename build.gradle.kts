@@ -1,0 +1,83 @@
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.spring)
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
+}
+
+version = "0.4.0-SNAPSHOT"
+kotlin {
+    compilerOptions {
+        freeCompilerArgs.addAll("-Xjsr305=strict", "-java-parameters", "-Xemit-jvm-type-annotations")
+    }
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+
+}
+
+dependencies {
+    // Kotlin Standard Library
+    implementation(libs.bundles.kotlin)
+    implementation("org.apache.commons", "commons-compress", "1.27.1")
+    implementation("com.mohamedrejeb.ksoup:ksoup-html:0.6.0")
+
+    // Spring Boot
+    implementation(libs.bundles.spring.boot)
+
+    // JSON/XML with Kotlin support
+    implementation(libs.bundles.jackson)
+
+    // Logging
+    implementation(libs.bundles.logging)
+
+    // Reactor Core для Spring AI MCP
+    implementation(libs.reactor.core)
+
+    // Tests
+    testImplementation(libs.spring.boot.starter.test)
+    testImplementation(libs.bundles.junit)
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.assertj.core)
+
+    testImplementation("io.mockk:mockk:1.14.5")
+}
+
+dependencyManagement {
+    imports {
+        mavenBom("org.springframework.ai:spring-ai-bom:${libs.versions.springAi.get()}")
+    }
+}
+
+val platformPath = providers.gradleProperty("PLATFORM_PATH")
+tasks.test {
+    useJUnitPlatform()
+    maxHeapSize = "1536m"
+    if (platformPath.isPresent) {
+        systemProperty("platform.context.path", platformPath.get())
+        outputs.upToDateWhen { false }
+    } else {
+        listOf("TypeNameResolutionTest", "PlatformContextReaderTest", "HbkReaderTest",
+            "McpServerIntegrationTest").forEach { exclude("**/$it.class") }
+    }
+}
+
+tasks.jar { enabled = false }
+tasks.bootJar {
+    mainClass.set("ru.alkoleft.context.McpServerApplicationKt")
+    from(listOf("LICENSE", "NOTICE.md")) { into("META-INF") }
+    from("licenses/bsl-help-toc-parser") { into("META-INF/licenses/bsl-help-toc-parser") }
+}
+tasks.processResources {
+    inputs.property("serverVersion", project.version)
+    filesMatching("application.yml") {
+        filter { it.replace("@serverVersion@", project.version.toString()) }
+    }
+}

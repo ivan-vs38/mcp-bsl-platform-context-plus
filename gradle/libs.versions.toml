@@ -1,0 +1,96 @@
+[versions]
+kotlin = "2.1.20"
+kotlin-logging = "7.0.3"
+springBoot = "3.5.3"
+springDependencyManagement = "1.1.7"
+logback = "1.5.18"
+janino = "3.1.12"
+junit-bom = "5.11.4"
+kotlinx-cli = "0.3.6"
+
+springAi = "1.0.0"
+
+[libraries]
+# Kotlin
+kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect" }
+kotlin-stdlib-jdk8 = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-jdk8" }
+kotlin-test-junit5 = { group = "org.jetbrains.kotlin", name = "kotlin-test-junit5" }
+kotlin-logging-jvm = { group = "io.github.oshai", name = "kotlin-logging-jvm", version.ref = "kotlin-logging" }
+
+# Spring Boot
+spring-boot-starter = { group = "org.springframework.boot", name = "spring-boot-starter" }
+spring-boot-starter-cache = { group = "org.springframework.boot", name = "spring-boot-starter-cache" }
+spring-ai-starter-mcp-server = { group = "org.springframework.ai", name = "spring-ai-starter-mcp-server" }
+
+spring-ai-starter-mcp-server-webflux = { group = "org.springframework.ai", name = "spring-ai-starter-mcp-server-webflux" }
+spring-webflux= { group = "org.springframework", name = "spring-webflux" }
+
+# Jackson
+jackson-core = { group = "com.fasterxml.jackson.core", name = "jackson-core" }
+jackson-databind = { group = "com.fasterxml.jackson.core", name = "jackson-databind" }
+jackson-annotations = { group = "com.fasterxml.jackson.core", name = "jackson-annotations" }
+jackson-dataformat-xml = { group = "com.fasterxml.jackson.dataformat", name = "jackson-dataformat-xml" }
+jackson-module-kotlin = { group = "com.fasterxml.jackson.module", name = "jackson-module-kotlin" }
+
+# Logging
+logback-classic = { group = "ch.qos.logback", name = "logback-classic", version.ref = "logback" }
+janino = { group = "org.codehaus.janino", name = "janino", version.ref = "janino" }
+
+# Reactor
+reactor-core = { group = "io.projectreactor", name = "reactor-core" }
+
+# Kotlinx CLI
+kotlinx-cli = { group = "org.jetbrains.kotlinx", name = "kotlinx-cli", version.ref = "kotlinx-cli" }
+
+# Testing
+junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
+junit-bom = { group = "org.junit", name = "junit-bom", version.ref = "junit-bom" }
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter" }
+assertj-core = { group = "org.assertj", name = "assertj-core" }
+spring-boot-starter-test = { group = "org.springframework.boot", name = "spring-boot-starter-test" }
+
+[bundles]
+# Kotlin bundle
+kotlin = [
+    "kotlin-reflect",
+    "kotlin-stdlib-jdk8",
+    "kotlin-logging-jvm",
+    "kotlinx-cli"
+]
+
+# Jackson bundle
+jackson = [
+    "jackson-core",
+    "jackson-databind",
+    "jackson-annotations",
+    "jackson-dataformat-xml",
+    "jackson-module-kotlin"
+]
+
+# Spring Boot bundle
+spring-boot = [
+    "spring-boot-starter",
+    "spring-boot-starter-cache",
+    "spring-ai-starter-mcp-server",
+    "spring-ai-starter-mcp-server-webflux",
+    "spring-webflux"
+]
+
+# Logging bundle
+logging = [
+    "logback-classic",
+    "janino"
+]
+
+# JUnit bundle
+junit = [
+    "kotlin-test-junit5",
+    "junit-jupiter",
+    "junit-platform-launcher"
+]
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "springBoot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "springDependencyManagement" }
