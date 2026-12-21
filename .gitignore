@@ -20,3 +20,4 @@ local.properties
 *.dt
 *.1cd
 .kotlin/
+!licenses/third-party/netty-LICENSE.log4j.txt
