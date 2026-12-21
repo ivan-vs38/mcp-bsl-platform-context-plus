@@ -1,40 +1,120 @@
-# mcp-bsl-platform-context-plus
+# BSL Platform Context Plus
 
-Локальный MCP-сервер для работы с русским синтаксис-помощником 1С. Читает файл `shcntx_ru.hbk` установленной платформы и строит индекс в памяти. Подключение к информационной базе не требуется. Один процесс работает с одной версией справки.
+[![Сборка и тесты](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/actions/workflows/ci.yml)
+[![Standard](https://img.shields.io/badge/Standard-0.4.0--beta.1-blue)](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.1)
+[![Java 17](https://img.shields.io/badge/Java-17-orange)](DEVELOPMENT.md)
+[![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Независимая экспериментальная версия проекта [alkoleft/mcp-bsl-platform-context](https://github.com/alkoleft/mcp-bsl-platform-context). В ней объединены исправления сигнатур и конструкторов, поиск одноимённых типов, пять вариантов ответа, оценка совместимости и диагностика индекса. [История и лицензии](NOTICE.md) · [Проверка сборки](DEVELOPMENT.md)
+Локальный MCP-сервер для русского синтаксис-помощника **1С:Предприятия**. Позволяет спросить AI-ассистента, какие параметры принимает метод, как создать объект и что проверить при работе в режиме совместимости. Сервер читает `shcntx_ru.hbk` установленной платформы и строит индекс в памяти. Доступ к информационной базе не требуется.
+
+**[Скачать Standard.zip](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/download/v0.4.0-beta.1/mcp-bsl-platform-context-plus-0.4.0-beta.1-Standard.zip)** · [Подключение](#подключение) · [Сравнение с оригиналом](#сравнение-с-оригиналом) · [Сборка и тесты](DEVELOPMENT.md) · [Сообщить о проблеме](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/issues)
 
 ## Быстрый старт
 
-Для сборки нужен JDK 17. При первом запуске Wrapper загружает Gradle 8.5, плагины и зависимости. Укажите каталог, в котором лежит `shcntx_ru.hbk`. Для Windows это обычно подкаталог `bin` выбранной версии.
+1. Установите Java 17 и проверьте `java -version`. Если клиент не видит Java в PATH, укажите полный путь к `java.exe`.
+2. Распакуйте [Standard.zip](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.1) в доступный для записи каталог, например `C:/Tools/BSL`. В нём должен лежать исполняемый JAR. Собирать проект не требуется.
+3. Найдите каталог с файлом `shcntx_ru.hbk`. В Windows это обычно `bin` конкретной версии платформы. Справка и сама 1С в поставку не входят.
+4. Выберите один из вариантов подключения, замените пути и перезапустите клиент. В режиме stdio клиент сам запускает Java. Отдельно держать терминал открытым не нужно.
 
-```powershell
-.\gradlew.bat clean build
-java "-Dfile.encoding=UTF-8" -jar build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar --mode stdio --platform-path "C:/path/to/1cv8/VERSION/bin"
-```
+**Первая проверка** — попросите ассистента вызвать `getIndexInfo` и показать версию платформы, число методов и ошибки разбора. Затем попробуйте такой запрос.
 
-```sh
-./gradlew clean build
-java -Dfile.encoding=UTF-8 -jar build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar --mode stdio --platform-path "/path/to/1cv8/VERSION"
-```
+> Найди в справке Массив.Добавить, покажи сигнатуру и уточни, можно ли вызвать метод без аргументов.
 
-Замените примеры путей реальными абсолютными путями. В режиме stdio процесс ожидает JSON-RPC в стандартном вводе. Для ручной проверки используйте [скрипт smoke.py](scripts/smoke.py). По умолчанию журнал пишется в `mcp-server.log` в рабочем каталоге. Укажите доступный для записи файл через `LOG_FILE`.
+Если сервер не появился, проверьте путь к JAR, наличие HBK и доступ к файлу журнала. По умолчанию сервер пишет в `mcp-server.log` в рабочем каталоге. В примерах путь задан явно через `LOG_FILE`.
 
-## Пример клиента Codex
+## Подключение
 
-Фрагмент TOML для ручной настройки. Замените оба пути. Для двух версий создайте две записи с разными именами и каталогами.
+### Codex
+
+Добавьте в [конфигурацию Codex](https://developers.openai.com/codex/mcp/) `~/.codex/config.toml` нужные секции. Каждая версия справки работает в своём процессе. Если нужна только одна платформа, оставьте её секцию вместе с `env`.
 
 ```toml
-[mcp_servers.bsl_plus]
+[mcp_servers.bsl83]
 command = "java"
-args = ["-Dfile.encoding=UTF-8", "-jar", "/path/to/server.jar", "--mode", "stdio", "--platform-path", "/path/to/1cv8/VERSION/bin"]
-startup_timeout_sec = 120
-tool_timeout_sec = 120
+args = ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"]
+startup_timeout_sec = 45
+
+[mcp_servers.bsl83.env]
+LOG_FILE = "C:/Tools/BSL/bsl83.log"
+
+[mcp_servers.bsl85]
+command = "java"
+args = ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.5.1.1529/bin"]
+startup_timeout_sec = 45
+
+[mcp_servers.bsl85.env]
+LOG_FILE = "C:/Tools/BSL/bsl85.log"
 ```
 
-При необходимости добавьте `"-Dbsl.compatibility=Version8_3_9"` перед `"-jar"`. Режим конкретного запроса имеет приоритет. Сервер не читает настройки конфигурации автоматически.
+Проверьте регистрацию командой `codex mcp list`. Для сравнения версий попросите ассистента вызвать один и тот же инструмент через `bsl83` и `bsl85`.
 
-## Как пользоваться
+### Cursor
+
+Пример для [Cursor](https://cursor.com/docs/context/mcp) в `.cursor/mcp.json`. Если файл уже существует, добавьте только запись `bsl83` в объект `mcpServers`.
+
+```json
+{
+  "mcpServers": {
+    "bsl83": {
+      "command": "java",
+      "args": ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"],
+      "env": { "LOG_FILE": "C:/Tools/BSL/cursor-bsl83.log" }
+    }
+  }
+}
+```
+
+### VS Code
+
+Пример для [VS Code](https://code.visualstudio.com/docs/copilot/reference/mcp-configuration) в `.vscode/mcp.json`. Здесь корневой ключ называется `servers`.
+
+```json
+{
+  "servers": {
+    "bsl83": {
+      "type": "stdio",
+      "command": "java",
+      "args": ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"],
+      "env": { "LOG_FILE": "C:/Tools/BSL/vscode-bsl83.log" }
+    }
+  }
+}
+```
+
+### Проверка без AI-клиента
+
+Из корня исходников с Python 3.9+ и Java 17 выполните в PowerShell
+
+```powershell
+python scripts/smoke.py "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar" "C:/Program Files/1cv8/8.3.27.2214/bin"
+```
+
+Скрипт проверит семь инструментов, контрольную сумму справки, поиск и получение метода. При ручном запуске через `java -jar` в режиме stdio процесс ожидает JSON-RPC на стандартном вводе.
+
+## Сравнение с оригиналом
+
+Plus — независимая разработка на базе [alkoleft/mcp-bsl-platform-context v0.3.2](https://github.com/alkoleft/mcp-bsl-platform-context/tree/v0.3.2). Сравнение относится к этому тегу. В Plus учтены изменения из [PR 25](https://github.com/alkoleft/mcp-bsl-platform-context/pull/25), [PR 27](https://github.com/alkoleft/mcp-bsl-platform-context/pull/27) и [PR 28](https://github.com/alkoleft/mcp-bsl-platform-context/pull/28). [Авторы и происхождение кода](NOTICE.md).
+
+| Задача | Оригинал v0.3.2 | Plus 0.4.0-beta.1 |
+|---|---|---|
+| Искать методы, свойства, типы и конструкторы | Пять инструментов поиска и просмотра | Те же пять инструментов с доработками разбора сигнатур, конструкторов и разрешения одноимённых типов |
+| Выбрать объём ответа | Формат задаёт инструмент | Пять режимов `detail`, от проверки наличия до примеров |
+| Проверить ограничения API | Отдельного инструмента нет | `checkCompatibility` учитывает платформу, режим конфигурации и контекст выполнения |
+| Проверить загруженную справку | Отдельного инструмента нет | `getIndexInfo` возвращает версию, SHA-256, счётчики и диагностику разбора |
+
+## Примеры работы
+
+| Запрос к ассистенту | Как проверить результат |
+|---|---|
+| «Есть ли СтрРазделить в обеих версиях?» | Выполнить `search` с `detail=exists` в каждом процессе и сверить точное имя через `info` |
+| «Можно ли вызвать СтрРазделить на сервере при совместимости 8.3.9?» | Вызвать `checkCompatibility` с явным режимом и контекстом, прочитать основания оценки |
+| «Покажи варианты создания массива» | Запросить `getConstructors` с `detail=signature`, затем уточнить описание через `full` |
+
+При проверке Standard на локальных файлах справки `getIndexInfo` показал **7 172 метода** для 8.3.27.2214 и **7 215** для 8.5.1.1529. На другой сборке или с другим HBK счётчики могут отличаться.
+
+На обеих проверенных версиях запрос `search` из таблицы ниже вернул «СтрРазделить — есть», а `checkCompatibility` для серверного контекста и режима 8.3.9 дал оценку `OK`.
+
+## Аргументы инструментов
 
 | Инструмент | Пример аргументов | Что проверить |
 |---|---|---|
@@ -50,6 +130,8 @@ tool_timeout_sec = 120
 
 ## Границы проверки
 
+При необходимости добавьте `"-Dbsl.compatibility=Version8_3_9"` перед `"-jar"`. Режим конкретного запроса имеет приоритет. Сервер не читает настройки конфигурации автоматически.
+
 Версия появления метода и минимальный режим совместимости могут различаться. Сервер сопоставляет текст справки, контекст выполнения, версию платформы и режим. Версию берёт из имени каталога или аргумента `platformVersion`. Если передать другую версию, справка останется прежней. Для сравнения запустите второй процесс с нужным HBK.
 
 - **OK** — известных ограничений не обнаружено. **WARN** — есть особенности поведения.
@@ -63,3 +145,13 @@ tool_timeout_sec = 120
 ## Standard 0.4.0-beta.1
 
 Сборка поддерживает stdio и SSE. Из поставки исключены неиспользуемые компоненты XML, кэширования, компиляции выражений, шаблонов и подсчёта токенов. [Лицензии библиотек](THIRD-PARTY-NOTICES.md) · [Исходники](SOURCES.md). После сборки выполните `python scripts/check_licenses.py build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar`.
+
+## Сборка и тестирование
+
+Для сборки из исходников нужен JDK 17. Выполните `./gradlew clean build` в Linux или macOS, либо `.\gradlew.bat clean build` в Windows. Готовый JAR появится в `build/libs/`.
+
+[GitHub Actions](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/actions/workflows/ci.yml) проверяет исходники и Gradle Wrapper, собирает JAR, выполняет автономные тесты и сверяет библиотеки и лицензии. Интеграционные тесты с установленной платформой запускаются [локально](DEVELOPMENT.md). Не добавляйте файлы справки и журналы в репозиторий.
+
+## English
+
+Local MCP server for Russian 1C:Enterprise platform help. Download [Standard](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.1), install Java 17 and set `--platform-path` to the directory containing your own `shcntx_ru.hbk`. Use one process per platform version. See the Codex, Cursor and VS Code configurations above. No database connection is required.
