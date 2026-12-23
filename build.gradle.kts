@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.spring.dependency.management)
 }
 
-version = "0.4.0-beta.1"
+version = "0.4.0-beta.2"
 kotlin {
     compilerOptions {
         freeCompilerArgs.addAll("-Xjsr305=strict", "-java-parameters", "-Xemit-jvm-type-annotations")
@@ -23,7 +23,7 @@ repositories {
 
 }
 
-// Standard keeps the MCP tool APIs and both transports. No model prompts or token counting.
+// Standard keeps the MCP tool APIs and all three transports. No model prompts or token counting.
 configurations.named("implementation") {
     exclude(group = "com.knuddels", module = "jtokkit")
     exclude(group = "org.springframework.ai", module = "spring-ai-template-st")

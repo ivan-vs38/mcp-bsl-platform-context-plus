@@ -1,0 +1,4 @@
+# The custom stateless endpoint uses the same ToolCallbackProvider as stdio/SSE.
+spring.ai.mcp.server.enabled: false
+server.address: 127.0.0.1
+server.port: 8080

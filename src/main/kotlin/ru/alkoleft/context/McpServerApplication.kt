@@ -33,15 +33,15 @@ fun main(args: Array<String>) {
     )
     val mode by parser
         .option(
-            ArgType.Choice(listOf("sse", "stdio"), { it }),
+            ArgType.Choice(listOf("stdio", "sse", "streamable-http"), { it }),
             shortName = "m",
             fullName = "mode",
-            description = "Режим работы: sse (HTTP Server-Sent Events) или stdio (стандартный ввод/вывод)",
+            description = "Режим работы: stdio, sse или streamable-http",
         ).default("stdio")
-    val ssePort by parser.option(
+    val port by parser.option(
         ArgType.Int,
         fullName = "port",
-        description = "Порт для SSE сервера (по умолчанию 8080)",
+        description = "Порт для SSE или Streamable HTTP (по умолчанию 8080)",
     )
 
     parser.parse(args)
@@ -56,23 +56,11 @@ fun main(args: Array<String>) {
         System.setProperty("logging.level.root", "DEBUG")
     }
 
-    // Настройка режима работы
-    val activeProfiles = mutableListOf<String>()
-
-    when (mode) {
-        "sse" -> {
-            activeProfiles.add("sse")
-            if (ssePort != null) {
-                System.setProperty("server.port", ssePort.toString())
-            }
-        }
-
-        "stdio" -> {
-            activeProfiles.add("stdio")
-        }
+    if (mode != "stdio" && port != null) {
+        System.setProperty("server.port", port.toString())
     }
 
     runApplication<McpServerApplication>(*args) {
-        setDefaultProperties(mapOf("spring.profiles.active" to activeProfiles.joinToString(",")))
+        setDefaultProperties(mapOf("spring.profiles.active" to mode))
     }
 }
