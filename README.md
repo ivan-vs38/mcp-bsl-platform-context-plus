@@ -1,18 +1,18 @@
 # BSL Platform Context Plus
 
 [![Сборка и тесты](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/actions/workflows/ci.yml)
-[![Standard](https://img.shields.io/badge/Standard-0.4.0--beta.1-blue)](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.1)
+[![Standard](https://img.shields.io/badge/Standard-0.4.0--beta.2-blue)](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.2)
 [![Java 17](https://img.shields.io/badge/Java-17-orange)](DEVELOPMENT.md)
 [![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Локальный MCP-сервер для русского синтаксис-помощника **1С:Предприятия**. Позволяет спросить AI-ассистента, какие параметры принимает метод, как создать объект и что проверить при работе в режиме совместимости. Сервер читает `shcntx_ru.hbk` установленной платформы и строит индекс в памяти. Доступ к информационной базе не требуется.
 
-**[Скачать Standard.zip](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/download/v0.4.0-beta.1/mcp-bsl-platform-context-plus-0.4.0-beta.1-Standard.zip)** · [Подключение](#подключение) · [Сравнение с оригиналом](#сравнение-с-оригиналом) · [Сборка и тесты](DEVELOPMENT.md) · [Сообщить о проблеме](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/issues)
+**[Скачать Standard.zip](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/download/v0.4.0-beta.2/mcp-bsl-platform-context-plus-0.4.0-beta.2-Standard.zip)** · [Подключение](#подключение) · [Автозапуск в Windows](#автозапуск-в-windows) · [Сравнение с оригиналом](#сравнение-с-оригиналом) · [Сборка и тесты](DEVELOPMENT.md) · [Сообщить о проблеме](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/issues)
 
 ## Быстрый старт
 
 1. Установите Java 17 и проверьте `java -version`. Если клиент не видит Java в PATH, укажите полный путь к `java.exe`.
-2. Распакуйте [Standard.zip](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.1) в доступный для записи каталог, например `C:/Tools/BSL`. В нём должен лежать исполняемый JAR. Собирать проект не требуется.
+2. Распакуйте [Standard.zip](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.2) в доступный для записи каталог, например `C:/Tools/BSL`. В нём должен лежать исполняемый JAR. Собирать проект не требуется.
 3. Найдите каталог с файлом `shcntx_ru.hbk`. В Windows это обычно `bin` конкретной версии платформы. Справка и сама 1С в поставку не входят.
 4. Выберите один из вариантов подключения, замените пути и перезапустите клиент. В режиме stdio клиент сам запускает Java. Отдельно держать терминал открытым не нужно.
 
@@ -20,52 +20,86 @@
 
 > Найди в справке Массив.Добавить, покажи сигнатуру и уточни, можно ли вызвать метод без аргументов.
 
-Если сервер не появился, проверьте путь к JAR, наличие HBK и доступ к файлу журнала. По умолчанию сервер пишет в `mcp-server.log` в рабочем каталоге. В примерах путь задан явно через `LOG_FILE`.
+Если сервер не появился, проверьте путь к JAR, наличие HBK и доступ к файлу журнала. По умолчанию сервер пишет в `mcp-server.log` в рабочем каталоге. Путь можно изменить через `LOG_FILE`.
 
 ## Подключение
 
 ### Один сервер для нескольких чатов Codex
 
-Streamable HTTP доступен при сборке из исходников `0.4.0-beta.2`. В архиве Standard `0.4.0-beta.1` этого режима нет. Соберите JAR с JDK 17 и запустите его один раз из корня проекта в отдельном терминале.
+В **0.4.0-beta.2** появился Streamable HTTP. Один процесс Java обслуживает несколько чатов через общий индекс. Codex подключается по URL без прокси. Закрытие Codex не останавливает сервер.
+
+Запустите сервер вручную **или** настройте [автозапуск в Windows](#автозапуск-в-windows). Для ручного запуска откройте PowerShell в каталоге распакованного Standard и укажите свой путь к платформе.
 
 ```powershell
-java -Xmx512m "-Dfile.encoding=UTF-8" -jar build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.2.jar --mode streamable-http --port 8080 --platform-path "C:/Program Files/1cv8/8.3.27.2214/bin"
+java -Xmx512m "-Dfile.encoding=UTF-8" -jar mcp-bsl-platform-context-plus-0.4.0-beta.2.jar --mode streamable-http --port 18383 --platform-path "C:/Program Files/1cv8/8.3.27.2214/bin"
 ```
 
-Укажите свой каталог с `shcntx_ru.hbk`. В `~/.codex/config.toml` замените секцию запуска `bsl83` вместе с её `env` на подключение по URL. Не дублируйте секцию. Настройки разрешений отдельных инструментов можно сохранить.
+В `~/.codex/config.toml` замените прежнюю секцию `[mcp_servers.bsl83]` и её `[mcp_servers.bsl83.env]` следующим блоком. Удалите старые `command` и `args` для этого сервера. Настройки разрешений отдельных инструментов можно сохранить.
 
 ```toml
 [mcp_servers.bsl83]
-url = "http://127.0.0.1:8080/mcp"
+enabled = true
+startup_timeout_sec = 45
+url = "http://127.0.0.1:18383/mcp"
 ```
 
-Запускайте сервер до подключения клиента. Проверьте список инструментов и вызов `getIndexInfo`. При первом запросе к справке сервер загружает общий индекс. Для другой версии платформы запустите отдельный процесс на другом порту и задайте ему отдельный `LOG_FILE`. Остановка процесса отключит всех его клиентов.
+Полностью перезапустите Codex и вызовите `getIndexInfo`. Проверьте `build`, `platform` и `parseErrors`. При первом обращении к справке сервер загружает индекс. Для второй платформы используйте отдельный порт и журнал или включайте `bsl85` по необходимости через stdio.
 
-Режим работает без сессий и прокси. Сервер принимает JSON-RPC через POST, отвечает JSON и возвращает 202 для уведомлений. Для GET на `/mcp` ожидается 405, поток серверных событий не используется. По умолчанию сервер слушает только `127.0.0.1` и отклоняет запросы с заголовком `Origin`. Аутентификации нет. Используйте только на доверенном компьютере и не открывайте порт в сеть.
+В примере выбран порт `18383`. Без `--port` сервер использует `8080`. Сервер принимает JSON-RPC через POST на `/mcp`, работает без сессий и возвращает 202 для уведомлений. При открытии адреса в браузере ожидается HTTP 405 для GET. Запросы с заголовком `Origin` отклоняются. Аутентификации нет. Оставьте привязку к `127.0.0.1` и используйте сервер только на доверенном компьютере.
 
-### Codex
+### Автозапуск в Windows
 
-Добавьте в [конфигурацию Codex](https://developers.openai.com/codex/mcp/) `~/.codex/config.toml` нужные секции. Каждая версия справки работает в своём процессе. Если нужна только одна платформа, оставьте её секцию вместе с `env`.
+Планировщик запускает сервер в фоне при входе выбранного пользователя в Windows. Для этого не требуется открывать Codex или держать терминал открытым. Если сервер уже запущен вручную, остановите его сочетанием Ctrl+C перед первым запуском задачи.
+
+1. В каталоге с JAR создайте папку `logs`. Проверьте, что у пользователя есть права записи. В примере каталог сервера — `C:\Tools\BSL`. Java 17 устанавливается отдельно. Найти путь к исполняемому файлу можно командой `(Get-Command javaw.exe).Source`, если Java есть в PATH.
+2. Откройте `taskschd.msc` и выберите **Создать задачу**. На вкладке **Общие** задайте имя `BSLContextPlus-bsl83`, выберите свою учётную запись и выполнение только для вошедшего пользователя. Повышенные права не нужны.
+3. На вкладке **Триггеры** создайте триггер **При входе в систему** для этого пользователя.
+4. На вкладке **Действия** выберите **Запуск программы**. Заполните три поля по таблице ниже. Замените пути на свои и оставьте аргументы одной строкой.
+5. На вкладке **Условия** снимите ограничения на запуск и работу от батареи, если сервер должен работать на ноутбуке без подключения к сети питания.
+6. На вкладке **Параметры** разрешите запуск по требованию. При сбое задайте перезапуск через 1 минуту, до 3 попыток. Отключите ограничение времени выполнения. Если задача уже выполняется, выберите **Не запускать новый экземпляр**.
+7. Сохраните задачу и нажмите **Выполнить**. В дальнейшем она будет запускаться при входе в Windows.
+
+| Поле действия | Пример значения |
+|---|---|
+| Программа или сценарий | `C:\Program Files\Java\jdk-17\bin\javaw.exe` |
+| Добавить аргументы | `-Xmx512m -Dfile.encoding=UTF-8 -Dserver.address=127.0.0.1 -DLOG_FILE=logs/bsl83-http.log -jar mcp-bsl-platform-context-plus-0.4.0-beta.2.jar --mode streamable-http --port 18383 --platform-path "C:/Program Files/1cv8/8.3.27.2214/bin"` |
+| Рабочая папка | `C:\Tools\BSL` |
+
+После запуска задачи выполните в PowerShell две команды.
+
+```powershell
+Get-ScheduledTask -TaskName 'BSLContextPlus-bsl83' | Select-Object TaskName, State
+Get-NetTCPConnection -LocalPort 18383 -State Listen | Select-Object LocalAddress, OwningProcess
+```
+
+Ожидается состояние `Running` и один слушающий процесс на `127.0.0.1`. При повторном нажатии **Выполнить** PID должен остаться прежним. Если порт не открылся, проверьте результат последнего запуска в Планировщике, рабочую папку, имя JAR и журнал `logs/bsl83-http.log`. Для диагностики ошибок запуска замените `javaw.exe` на `java.exe` и выполните команду вручную в терминале из рабочей папки.
+
+При обновлении остановите задачу, поместите новую версию JAR в рабочую папку, измените имя файла в аргументах и снова запустите задачу. На время остановки все подключённые клиенты потеряют доступ к справке.
+
+### Codex через stdio
+
+Добавьте в [конфигурацию Codex](https://developers.openai.com/codex/mcp/) `~/.codex/config.toml` нужные секции. В этом режиме каждое подключение запускает свой процесс Java. Если `bsl83` уже подключён по URL, пропустите обе его секции ниже. Если нужна только одна платформа, оставьте её секцию вместе с `env`.
 
 ```toml
 [mcp_servers.bsl83]
 command = "java"
-args = ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"]
+args = ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.2.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"]
 startup_timeout_sec = 45
 
 [mcp_servers.bsl83.env]
 LOG_FILE = "C:/Tools/BSL/bsl83.log"
 
 [mcp_servers.bsl85]
+enabled = false
 command = "java"
-args = ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.5.1.1529/bin"]
+args = ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.2.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.5.1.1529/bin"]
 startup_timeout_sec = 45
 
 [mcp_servers.bsl85.env]
 LOG_FILE = "C:/Tools/BSL/bsl85.log"
 ```
 
-Проверьте регистрацию командой `codex mcp list`. Для сравнения версий попросите ассистента вызвать один и тот же инструмент через `bsl83` и `bsl85`.
+Проверьте регистрацию командой `codex mcp list`. В примере `bsl85` отключён. Для сравнения версий установите в его секции `enabled = true`, перезапустите Codex и попросите ассистента вызвать один и тот же инструмент через `bsl83` и `bsl85`.
 
 ### Cursor
 
@@ -76,7 +110,7 @@ LOG_FILE = "C:/Tools/BSL/bsl85.log"
   "mcpServers": {
     "bsl83": {
       "command": "java",
-      "args": ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"],
+      "args": ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.2.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"],
       "env": { "LOG_FILE": "C:/Tools/BSL/cursor-bsl83.log" }
     }
   }
@@ -93,7 +127,7 @@ LOG_FILE = "C:/Tools/BSL/bsl85.log"
     "bsl83": {
       "type": "stdio",
       "command": "java",
-      "args": ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"],
+      "args": ["-Xmx512m", "-Dfile.encoding=UTF-8", "-jar", "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.2.jar", "--mode", "stdio", "--platform-path", "C:/Program Files/1cv8/8.3.27.2214/bin"],
       "env": { "LOG_FILE": "C:/Tools/BSL/vscode-bsl83.log" }
     }
   }
@@ -105,7 +139,7 @@ LOG_FILE = "C:/Tools/BSL/bsl85.log"
 Из корня исходников с Python 3.9+ и Java 17 выполните в PowerShell
 
 ```powershell
-python scripts/smoke.py "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar" "C:/Program Files/1cv8/8.3.27.2214/bin"
+python scripts/smoke.py "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.2.jar" "C:/Program Files/1cv8/8.3.27.2214/bin"
 ```
 
 Скрипт проверит семь инструментов, контрольную сумму справки, поиск и получение метода. При ручном запуске через `java -jar` в режиме stdio процесс ожидает JSON-RPC на стандартном вводе.
@@ -114,7 +148,7 @@ python scripts/smoke.py "C:/Tools/BSL/mcp-bsl-platform-context-plus-0.4.0-beta.1
 
 Plus — независимая разработка на базе [alkoleft/mcp-bsl-platform-context v0.3.2](https://github.com/alkoleft/mcp-bsl-platform-context/tree/v0.3.2). Сравнение относится к этому тегу. В Plus учтены изменения из [PR 25](https://github.com/alkoleft/mcp-bsl-platform-context/pull/25), [PR 27](https://github.com/alkoleft/mcp-bsl-platform-context/pull/27) и [PR 28](https://github.com/alkoleft/mcp-bsl-platform-context/pull/28). [Авторы и происхождение кода](NOTICE.md).
 
-| Задача | Оригинал v0.3.2 | Plus 0.4.0-beta.1 |
+| Задача | Оригинал v0.3.2 | Plus 0.4.0-beta.2 |
 |---|---|---|
 | Искать методы, свойства, типы и конструкторы | Пять инструментов поиска и просмотра | Те же пять инструментов с доработками разбора сигнатур, конструкторов и разрешения одноимённых типов |
 | Выбрать объём ответа | Формат задаёт инструмент | Пять режимов `detail`, от проверки наличия до примеров |
@@ -125,7 +159,7 @@ Plus — независимая разработка на базе [alkoleft/mcp
 
 | Запрос к ассистенту | Как проверить результат |
 |---|---|
-| «Есть ли СтрРазделить в обеих версиях?» | Выполнить `search` с `detail=exists` в каждом процессе и сверить точное имя через `info` |
+| «Есть ли СтрРазделить в обеих версиях?» | Выполнить `search` с `detail=exists` у каждого сервера и сверить точное имя через `info` |
 | «Можно ли вызвать СтрРазделить на сервере при совместимости 8.3.9?» | Вызвать `checkCompatibility` с явным режимом и контекстом, прочитать основания оценки |
 | «Покажи варианты создания массива» | Запросить `getConstructors` с `detail=signature`, затем уточнить описание через `full` |
 
@@ -159,11 +193,11 @@ Plus — независимая разработка на базе [alkoleft/mcp
 
 Проверяйте спорные случаи на целевой платформе. Часть страниц HBK содержит навигацию, шаблоны, параметры форм и язык запросов. Число HTML-страниц и число элементов API измеряют разные вещи. Отсутствие результата поиска само по себе не доказывает отсутствие API.
 
-Используйте доверенные локальные файлы. Клиент может передавать ответы модели. Учитывайте это при выборе клиента и публикации журналов. Для локальной работы рекомендуется stdio. Не открывайте сетевой режим SSE в недоверенной сети.
+Используйте доверенные локальные файлы. Клиент может передавать ответы модели. Учитывайте это при выборе клиента и публикации журналов. Для одного клиента подойдёт stdio. Для общего индекса используйте Streamable HTTP на локальном интерфейсе. Не открывайте SSE и Streamable HTTP в недоверенной сети.
 
-## Standard 0.4.0-beta.1
+## Standard 0.4.0-beta.2
 
-Сборка поддерживает stdio и SSE. Из поставки исключены неиспользуемые компоненты XML, кэширования, компиляции выражений, шаблонов и подсчёта токенов. [Лицензии библиотек](THIRD-PARTY-NOTICES.md) · [Исходники](SOURCES.md). После сборки выполните `python scripts/check_licenses.py build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.1.jar`.
+Сборка поддерживает stdio, SSE и Streamable HTTP. Из поставки исключены неиспользуемые компоненты XML, кэширования, компиляции выражений, шаблонов и подсчёта токенов. [Лицензии библиотек](THIRD-PARTY-NOTICES.md) · [Исходники](SOURCES.md). После сборки выполните `python scripts/check_licenses.py build/libs/mcp-bsl-platform-context-plus-0.4.0-beta.2.jar`.
 
 ## Сборка и тестирование
 
@@ -173,4 +207,4 @@ Plus — независимая разработка на базе [alkoleft/mcp
 
 ## English
 
-Local MCP server for Russian 1C:Enterprise platform help. Download [Standard](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.1), install Java 17 and set `--platform-path` to the directory containing your own `shcntx_ru.hbk`. Use one process per platform version. See the Codex, Cursor and VS Code configurations above. No database connection is required.
+Local MCP server for Russian 1C:Enterprise platform help. Download [Standard](https://github.com/ivan-vs38/mcp-bsl-platform-context-plus/releases/tag/v0.4.0-beta.2), install Java 17 and set `--platform-path` to the directory containing your own `shcntx_ru.hbk`. Use `--mode streamable-http --port 18383` to share a single index across clients at `http://127.0.0.1:18383/mcp`. See the Codex, Cursor and VS Code configurations above. No database connection is required.
